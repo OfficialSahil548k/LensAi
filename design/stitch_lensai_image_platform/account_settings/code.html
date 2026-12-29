@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings — LensAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6655E8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5745D9',
+        'primary-active': '#3F26C1',
+        'secondary': '#EEEAFE',
+        'on-secondary': '#2800A0',
+        'background': '#F8F9FC',
+        'on-background': '#171923',
+        'surface': '#FFFFFF',
+        'on-surface': '#171923',
+        'surface-subtle': '#F3F4F8',
+        'surface-muted': '#EDF0FF',
+        'on-surface-variant': '#595E6C',
+        'muted-gray': '#777C8B',
+        'border': '#E7E9F0',
+        'border-strong': '#C1C6D7',
+        'canvas-checker-light': '#FFFFFF',
+        'canvas-checker-dark': '#EEF0F6',
+        'success': '#00885D',
+        'on-success': '#060606',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#002113',
+        'error': '#E11D48',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEC',
+        'on-error-container': '#68001A',
+        'warning': '#B65F0E',
+        'warning-container': '#FFEDE4',
+        'on-warning-container': '#301400',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.33px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar (identical shell) -->
+    <aside id="app-sidebar" class="hidden lg:flex w-64 shrink-0 bg-surface border-r border-border flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-xs">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="6" fill="#6655E8"></rect>
+              <circle cx="12" cy="12" r="5" stroke="#FFFFFF" stroke-width="1.75"></circle>
+              <path d="M16.5 6.5L17.2 8.1L18.8 8.8L17.2 9.5L16.5 11.1L15.8 9.5L14.2 8.8L15.8 8.1L16.5 6.5Z" fill="#EEEAFE"></path>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">LensAI</span>
+          </a>
+        </div>
+
+        <nav aria-label="Sidebar navigation" class="flex flex-col gap-gutter-2xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#editor" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Image Editor</span>
+          </a>
+          <a href="#my-images" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Images</span>
+          </a>
+          <a href="#history" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Editing History</span>
+          </a>
+          <a href="#pricing" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pricing / Buy Credits</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-border flex items-center gap-gutter-sm">
+        <img src="images/image_1.png" alt="Ananya Verma" class="w-9 h-9 rounded-full object-cover border border-border shrink-0">
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Ananya Verma</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">ananya@studioverma.in</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation (identical shell) -->
+      <header class="h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="btn-sidebar-toggle" type="button" aria-label="Toggle navigation" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-border text-on-surface-variant hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Account Settings</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-2xs px-gutter-sm py-gutter-2xs rounded-full bg-secondary text-on-secondary border border-border">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">145 credits</span>
+          </span>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-border text-on-surface-variant hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary"></span>
+          </button>
+
+          <img src="images/image_1.png" alt="Ananya Verma" class="w-9 h-9 rounded-full object-cover border border-border">
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-gutter-lg max-w-3xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Account Settings</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manage your profile details, credit balance, and session.</p>
+        </div>
+
+        <!-- Profile & Account Information -->
+        <section class="bg-surface border border-border rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <img src="images/image_1.png" alt="Ananya Verma" class="w-16 h-16 rounded-full object-cover border border-border shrink-0">
+            <div class="flex flex-col gap-gutter-2xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Ananya Verma</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">ananya@studioverma.in</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Signed in with Google</span>
+            </div>
+          </div>
+
+          <div class="border-t border-border pt-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Account ID</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">usr_lens_9482a</span>
+            </div>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Available Credits</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">145 credits</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Billing & Transaction History Link -->
+        <section class="bg-surface border border-border rounded-xl p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-2xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Transaction History</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">View past Razorpay credit purchases and receipts.</p>
+          </div>
+          <a href="#transactions" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md min-h-9 rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">View Transactions</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </section>
+
+        <!-- Logout -->
+        <section class="bg-surface border border-border rounded-xl p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-2xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sign out</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">End your current LensAI session on this browser.</p>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md min-h-9 rounded bg-error-container text-on-error-container hover:opacity-90 transition-opacity duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log out</span>
+          </button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      document.getElementById('btn-sidebar-toggle').addEventListener('click', function () {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('flex');
+      });
+    })();
+  </script>
+
+
+
+</body></html>
