@@ -1,41 +1,79 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import api from "./services/api";
-
-function PlaceholderPage() {
-  const [apiStatus, setApiStatus] = useState("checking...");
-
-  useEffect(() => {
-    api
-      .get("/health")
-      .then((res) => setApiStatus(res.data?.status || "ok"))
-      .catch(() => setApiStatus("error"));
-  }, []);
-
-  return (
-    <main className="min-h-screen flex items-center justify-center bg-background p-6">
-      <div className="bg-surface border border-border rounded-xl p-8 max-w-md w-full text-center shadow-xs">
-        <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-white font-semibold mb-4">
-          L
-        </div>
-        <h1 className="text-2xl font-bold text-on-surface tracking-tight">LensAI</h1>
-        <p className="text-sm text-on-surface-variant mt-2">
-          AI-powered image editing and optimization platform.
-        </p>
-        <p className="text-xs text-muted-gray mt-4">
-          API Health: <span className="font-medium text-on-surface">{apiStatus}</span>
-        </p>
-      </div>
-    </main>
-  );
-}
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import AppShell from "./components/layout/AppShell";
+import LandingPage from "./pages/LandingPage";
+import LoginPage from "./pages/LoginPage";
+import SettingsPage from "./pages/SettingsPage";
+import PlaceholderSectionPage from "./pages/PlaceholderSectionPage";
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="*" element={<PlaceholderPage />} />
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppShell />}>
+              <Route
+                path="/dashboard"
+                element={
+                  <PlaceholderSectionPage
+                    title="Dashboard"
+                    description="Upload images, view your recent edits, and manage your workspace."
+                    phaseLabel="Coming in Phase 5"
+                  />
+                }
+              />
+              <Route
+                path="/images"
+                element={
+                  <PlaceholderSectionPage
+                    title="My Images"
+                    description="Browse, search, filter, and manage your uploaded Cloudinary assets."
+                    phaseLabel="Coming in Phase 5"
+                  />
+                }
+              />
+              <Route
+                path="/history"
+                element={
+                  <PlaceholderSectionPage
+                    title="Editing History"
+                    description="Review past image operations, download outputs, or reopen in the editor."
+                    phaseLabel="Coming in Phase 7 & 10"
+                  />
+                }
+              />
+              <Route
+                path="/pricing"
+                element={
+                  <PlaceholderSectionPage
+                    title="Pricing / Buy Credits"
+                    description="Purchase Starter, Pro, or Premium credit packages via Razorpay."
+                    phaseLabel="Coming in Phase 9"
+                  />
+                }
+              />
+              <Route
+                path="/transactions"
+                element={
+                  <PlaceholderSectionPage
+                    title="Transaction History"
+                    description="View your credit purchases, bonuses, and AI usage ledger."
+                    phaseLabel="Coming in Phase 9"
+                  />
+                }
+              />
+              <Route path="/settings" element={<SettingsPage />} />
+            </Route>
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
