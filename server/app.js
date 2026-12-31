@@ -6,6 +6,7 @@ const { rateLimit } = require("express-rate-limit");
 const { errorHandler } = require("./middleware/errorMiddleware");
 const { csrfProtect } = require("./middleware/csrfMiddleware");
 const authRoutes = require("./routes/authRoutes");
+const imageRoutes = require("./routes/imageRoutes");
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/images", imageRoutes);
 
 app.use((req, res, next) => {
   const err = new Error(`Route not found: ${req.originalUrl}`);

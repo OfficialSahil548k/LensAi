@@ -5,6 +5,8 @@ import AppShell from "./components/layout/AppShell";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import SettingsPage from "./pages/SettingsPage";
+import DashboardPage from "./pages/DashboardPage";
+import MyImagesPage from "./pages/MyImagesPage";
 import PlaceholderSectionPage from "./pages/PlaceholderSectionPage";
 
 export default function App() {
@@ -17,26 +19,8 @@ export default function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
-              <Route
-                path="/dashboard"
-                element={
-                  <PlaceholderSectionPage
-                    title="Dashboard"
-                    description="Upload images, view your recent edits, and manage your workspace."
-                    phaseLabel="Coming in Phase 5"
-                  />
-                }
-              />
-              <Route
-                path="/images"
-                element={
-                  <PlaceholderSectionPage
-                    title="My Images"
-                    description="Browse, search, filter, and manage your uploaded Cloudinary assets."
-                    phaseLabel="Coming in Phase 5"
-                  />
-                }
-              />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/images" element={<MyImagesPage />} />
               <Route
                 path="/history"
                 element={
