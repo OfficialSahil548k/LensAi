@@ -133,13 +133,21 @@ export default function DashboardPage() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-3.5">
-                  <p className="text-xs font-medium text-on-surface truncate">
-                    {img.originalName}
-                  </p>
-                  <p className="text-[11px] text-muted-gray mt-0.5 font-mono">
-                    {img.width} × {img.height} px
-                  </p>
+                <div className="p-3.5 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-on-surface truncate">
+                      {img.originalName}
+                    </p>
+                    <p className="text-[11px] text-muted-gray mt-0.5 font-mono">
+                      {img.width} × {img.height} px
+                    </p>
+                  </div>
+                  <Link
+                    to={`/editor/${img._id}`}
+                    className="px-2.5 py-1 rounded-md bg-secondary text-primary text-[11px] font-medium hover:opacity-90 shrink-0"
+                  >
+                    Edit
+                  </Link>
                 </div>
               </div>
             ))}

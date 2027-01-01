@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { Trash2, Image as ImageIcon, RefreshCw } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Trash2, Image as ImageIcon, RefreshCw, Sliders } from "lucide-react";
 import api from "../services/api";
 import UploadDropzone from "../components/images/UploadDropzone";
 
@@ -121,7 +122,14 @@ export default function MyImagesPage() {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                    <Link
+                      to={`/editor/${img._id}`}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary text-primary text-xs font-medium hover:opacity-90"
+                    >
+                      <Sliders className="w-3.5 h-3.5" />
+                      <span>Open in Editor</span>
+                    </Link>
                     {confirmDeleteId === img._id ? (
                       <>
                         <button

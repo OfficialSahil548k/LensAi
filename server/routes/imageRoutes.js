@@ -7,6 +7,8 @@ const {
   getImages,
   getImageById,
   deleteImage,
+  transformImage,
+  removeBackground,
 } = require("../controllers/imageController");
 
 const router = express.Router();
@@ -28,6 +30,8 @@ router.use(protect);
 router.post("/upload", uploadLimiter, uploadSingleImage, uploadImage);
 router.get("/", getImages);
 router.get("/:id", getImageById);
+router.post("/:id/transform", transformImage);
+router.post("/:id/remove-background", removeBackground);
 router.delete("/:id", deleteImage);
 
 module.exports = router;

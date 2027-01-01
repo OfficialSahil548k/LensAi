@@ -7,6 +7,8 @@ import LoginPage from "./pages/LoginPage";
 import SettingsPage from "./pages/SettingsPage";
 import DashboardPage from "./pages/DashboardPage";
 import MyImagesPage from "./pages/MyImagesPage";
+import EditorPage from "./pages/EditorPage";
+import EditingHistoryPage from "./pages/EditingHistoryPage";
 import PlaceholderSectionPage from "./pages/PlaceholderSectionPage";
 
 export default function App() {
@@ -18,19 +20,11 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
 
           <Route element={<ProtectedRoute />}>
+            <Route path="/editor/:imageId" element={<EditorPage />} />
             <Route element={<AppShell />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/images" element={<MyImagesPage />} />
-              <Route
-                path="/history"
-                element={
-                  <PlaceholderSectionPage
-                    title="Editing History"
-                    description="Review past image operations, download outputs, or reopen in the editor."
-                    phaseLabel="Coming in Phase 7 & 10"
-                  />
-                }
-              />
+              <Route path="/history" element={<EditingHistoryPage />} />
               <Route
                 path="/pricing"
                 element={
